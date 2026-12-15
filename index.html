@@ -55,6 +55,32 @@
     margin: 0;
   }
 
+  /* loader. Hidden by default: the head script is the only thing that puts
+     .has-loader on html, and it never does when the script is blocked or the
+     visitor asked for reduced motion. No script means no loader, no wait. */
+  .loader { display: none; }
+  html.js-anim .loader {
+    display: grid;
+    position: fixed;
+    inset: 0;
+    z-index: 60;
+    padding: 24px;
+    background: var(--bg);
+    transform: translateY(0);
+  }
+  html.has-loader { overflow: hidden; scrollbar-gutter: stable; }
+  html.loader-out .loader { transform: translateY(-101%); pointer-events: none; }
+  html.loader-done .loader { display: none; }
+  .loader-in { display: grid; grid-template-rows: auto 1fr auto; gap: 18px; width: 100%; max-width: 1180px; margin: 0 auto; }
+  .loader-tag { color: var(--dim); }
+  .loader-name { font-size: clamp(2.6rem, 12vw, 8rem); align-self: center; }
+  .loader-name .line { display: block; overflow: hidden; }
+  .loader-name .line > span { display: block; }
+  .loader-foot { display: flex; align-items: center; gap: 16px; }
+  .loader-bar { flex: 1; height: 1px; background: var(--line); overflow: hidden; }
+  .loader-bar i { display: block; height: 1px; background: var(--accent); transform: scaleX(0); transform-origin: left; }
+  .loader-note { color: var(--dim); }
+
   /* top bar */
   .bar {
     position: sticky;
@@ -282,11 +308,24 @@
     @keyframes heroLine { from { transform: translateY(112%); } to { transform: translateY(0); } }
     @keyframes riseIn { from { opacity: 0; transform: translateY(14px); } to { opacity: 1; transform: translateY(0); } }
 
-    .hero-name .line > span { animation: heroLine 900ms cubic-bezier(0.16, 0.8, 0.24, 1) both; }
-    .hero-name .line:nth-child(2) > span { animation-delay: 90ms; }
-    .hero-top { animation: riseIn 700ms cubic-bezier(0.2, 0.7, 0.2, 1) 120ms both; }
-    .hero-sub { animation: riseIn 700ms cubic-bezier(0.2, 0.7, 0.2, 1) 320ms both; }
-    .hero-foot { animation: riseIn 700ms cubic-bezier(0.2, 0.7, 0.2, 1) 460ms both; }
+    /* type animation. The .ch letter spans only exist once the script has made
+       them, so with no script the headings are plain text and fully visible. */
+    html.js-anim .ch { display: inline-block; overflow: hidden; vertical-align: bottom; }
+    html.js-anim .ch-in { display: inline-block; transform: translateY(112%); transition: transform 780ms cubic-bezier(0.16, 0.8, 0.24, 1); transition-delay: calc(var(--i, 0) * 26ms); }
+    html.hero-go .hero-name .ch-in { transform: translateY(0); }
+    html.js-reveal .sec-title.mask > span { transform: none; transition: none; }
+    html.js-reveal .sec-title.is-in .ch-in { transform: translateY(0); }
+
+    html.js-anim .hero-top, html.js-anim .hero-sub, html.js-anim .hero-foot { opacity: 0; }
+    html.hero-go .hero-top { animation: riseIn 700ms cubic-bezier(0.2, 0.7, 0.2, 1) 300ms both; }
+    html.hero-go .hero-sub { animation: riseIn 700ms cubic-bezier(0.2, 0.7, 0.2, 1) 440ms both; }
+    html.hero-go .hero-foot { animation: riseIn 700ms cubic-bezier(0.2, 0.7, 0.2, 1) 580ms both; }
+
+    /* loader motion: his name rises letter by letter while the rule fills */
+    @keyframes barFill { from { transform: scaleX(0); } to { transform: scaleX(1); } }
+    html.js-anim .loader-name .ch-in { animation: heroLine 460ms cubic-bezier(0.16, 0.8, 0.24, 1) both; animation-delay: calc(var(--i, 0) * 14ms); }
+    html.js-anim .loader-bar i { animation: barFill 540ms cubic-bezier(0.4, 0, 0.2, 1) 60ms both; }
+    html.js-anim .loader { transition: transform 460ms cubic-bezier(0.76, 0, 0.24, 1); }
 
     .ticker-track { justify-content: flex-start; width: max-content; animation: tickerScroll 46s linear infinite; }
     @keyframes tickerScroll { from { transform: translateX(0); } to { transform: translateX(-50%); } }
@@ -309,13 +348,49 @@
     .links a:hover::after { transform: scaleX(1); }
   }
 
+  @media print {
+    .reveal, .mask > span, .ch-in { opacity: 1 !important; transform: none !important; }
+    .loader, .ticker { display: none !important; }
+  }
+
   @media (prefers-reduced-motion: reduce) {
     *, *::before, *::after { animation: none !important; transition: none !important; }
     .shot:hover img { transform: none; }
   }
 </style>
+<script>
+(function () {
+  var d = document, h = d.documentElement;
+  var reduce = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+  if (reduce || !h.classList) return;
+  h.classList.add('has-loader', 'js-anim');
+  var gone = false, t0 = Date.now();
+  function lift() {
+    if (gone) return;
+    gone = true;
+    h.classList.remove('has-loader');
+    h.classList.add('loader-out', 'hero-go');
+    setTimeout(function () { h.classList.remove('loader-out'); h.classList.add('loader-done'); }, 560);
+  }
+  function ready() { setTimeout(lift, Math.max(0, 640 - (Date.now() - t0))); }
+  if (d.readyState === 'complete') ready();
+  else window.addEventListener('load', ready);
+  setTimeout(lift, 2800);
+})();
+</script>
 </head>
 <body>
+
+<div class="loader" id="loader" aria-hidden="true">
+  <div class="loader-in">
+    <p class="loader-tag mono">Portfolio 2026</p>
+    <p class="loader-name display"><span class="line"><span>Mohammed</span></span><span class="line"><span>Rehan</span></span></p>
+    <div class="loader-foot">
+      <span class="loader-bar"><i></i></span>
+      <span class="loader-note mono">Loading</span>
+    </div>
+  </div>
+</div>
 
 <div class="bar">
   <div class="bar-in">
@@ -549,6 +624,48 @@
 
 <script>
 (function () {
+  var h = document.documentElement;
+
+  function splitChars(root) {
+    var nodes = [], walker = document.createTreeWalker(root, NodeFilter.SHOW_TEXT, null), n;
+    while ((n = walker.nextNode())) nodes.push(n);
+    nodes.forEach(function (node) {
+      var text = node.nodeValue, frag = document.createDocumentFragment();
+      for (var k = 0; k < text.length; k++) {
+        var ch = text.charAt(k);
+        if (!ch.trim()) { frag.appendChild(document.createTextNode(ch)); continue; }
+        var outer = document.createElement('span');
+        outer.className = 'ch';
+        var inner = document.createElement('span');
+        inner.className = 'ch-in';
+        inner.textContent = ch;
+        outer.appendChild(inner);
+        frag.appendChild(outer);
+      }
+      node.parentNode.replaceChild(frag, node);
+    });
+  }
+
+  function number(list) {
+    for (var i = 0; i < list.length; i++) list[i].style.setProperty('--i', i);
+  }
+
+  if (h.classList.contains('js-anim')) {
+    var roots = [].slice.call(document.querySelectorAll('.hero-name .line > span, .loader-name .line > span, .sec-title'));
+    roots.forEach(function (root) {
+      var label = (root.textContent || '').replace(/\s+/g, ' ').trim();
+      if (!label) return;
+      var host = root.closest ? (root.closest('h1, h2, h3') || root) : root;
+      host.setAttribute('aria-label', label);
+      splitChars(root);
+    });
+    number([].slice.call(document.querySelectorAll('.loader-name .ch')));
+    number([].slice.call(document.querySelectorAll('.hero-name .ch')));
+    [].slice.call(document.querySelectorAll('.sec-title')).forEach(function (title) {
+      number([].slice.call(title.querySelectorAll('.ch')));
+    });
+  }
+
   var els = [].slice.call(document.querySelectorAll('.reveal, .mask'));
   if (!els.length || !('IntersectionObserver' in window)) return;
 
@@ -563,7 +680,9 @@
     if (below.indexOf(el) === -1) el.classList.add('is-in');
   });
 
+  var fired = false;
   var io = new IntersectionObserver(function (entries) {
+    fired = true;
     entries.forEach(function (entry) {
       if (entry.isIntersecting) {
         entry.target.classList.add('is-in');
@@ -574,7 +693,10 @@
 
   below.forEach(function (el) { io.observe(el); });
 
+  /* only if the observer never ran at all: a working observer reveals each
+     block when it is scrolled to, however long the visitor takes */
   setTimeout(function () {
+    if (fired) return;
     below.forEach(function (el) { el.classList.add('is-in'); });
   }, 4000);
 })();
