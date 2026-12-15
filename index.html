@@ -22,9 +22,12 @@
     --display: Anton, "Arial Narrow", Impact, Haettenschweiler, sans-serif;
     --mono: ui-monospace, "SF Mono", "Roboto Mono", Menlo, Consolas, monospace;
     --sans: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+    --bar-h: 50px;
+    --anchor-gap: calc(var(--bar-h) + 16px);
   }
   *, *::before, *::after { box-sizing: border-box; }
   html { -webkit-text-size-adjust: 100%; }
+  [id] { scroll-margin-top: var(--anchor-gap); }
   body {
     margin: 0;
     background: var(--bg);
@@ -139,7 +142,7 @@
   .ticker ul + ul { display: none; }
 
   /* sections */
-  section { max-width: 1180px; margin: 0 auto; padding: clamp(54px, 7vw, 90px) 24px; scroll-margin-top: 70px; }
+  section { max-width: 1180px; margin: 0 auto; padding: clamp(54px, 7vw, 90px) 24px; }
   .sec-head { display: flex; align-items: center; gap: 14px; margin-bottom: clamp(22px, 3.5vw, 40px); }
   .sec-head .idx { color: var(--accent); }
   .sec-head .rule { flex: 1; height: 1px; background: var(--line); }
