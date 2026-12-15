@@ -4,258 +4,578 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Mohammed Rehan - Information Science student, Bengaluru</title>
-<meta name="description" content="Mohammed Rehan builds small web apps. PaperRank, CyberShield, Every Learner Tutor, and more, with live links and source.">
-<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' fill='%2316385a'/%3E%3Ctext x='32' y='45' font-family='Georgia,serif' font-size='38' fill='%23fbfaf7' text-anchor='middle'%3ER%3C/text%3E%3C/svg%3E">
+<meta name="description" content="Mohammed Rehan builds small web apps. PaperRank, CyberShield, Every Learner Tutor and more, with live links and source.">
+<meta name="color-scheme" content="dark">
+<meta name="theme-color" content="#0a0a0a">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' fill='%230a0a0a'/%3E%3Ctext x='32' y='46' font-family='Georgia,serif' font-size='38' fill='%23d9c7a2' text-anchor='middle'%3ER%3C/text%3E%3C/svg%3E">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Anton&display=swap">
 <style>
   :root {
-    --ink: #17181a;
-    --body: #2f3134;
-    --muted: #5f6266;
-    --line: #e2ddd4;
-    --paper: #fbfaf7;
-    --card: #ffffff;
-    --accent: #16385a;
+    --bg: #0a0a0a;
+    --line: #262624;
+    --text: #c9c9c4;
+    --dim: #8b8b85;
+    --bright: #e8e6df;
+    --accent: #d9c7a2;
+    --display: Anton, "Arial Narrow", Impact, Haettenschweiler, sans-serif;
+    --mono: ui-monospace, "SF Mono", "Roboto Mono", Menlo, Consolas, monospace;
+    --sans: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
   }
-  * { box-sizing: border-box; }
+  *, *::before, *::after { box-sizing: border-box; }
   html { -webkit-text-size-adjust: 100%; }
   body {
     margin: 0;
-    background: var(--paper);
-    color: var(--ink);
-    font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
-    font-size: 17.5px;
-    line-height: 1.6;
+    background: var(--bg);
+    color: var(--text);
+    font: 400 17px/1.65 var(--sans);
     -webkit-font-smoothing: antialiased;
   }
-  .wrap { max-width: 900px; margin: 0 auto; padding: 40px 20px 32px; }
-  a { color: var(--accent); text-decoration: none; position: relative; }
-  a::after {
-    content: "";
-    position: absolute;
-    left: 0;
-    right: 0;
-    bottom: -2px;
-    height: 1px;
-    background: currentColor;
-    transform: scaleX(0);
-    transform-origin: left;
+  img { display: block; max-width: 100%; }
+  a { color: inherit; text-decoration: none; }
+  .mono {
+    font-family: var(--mono);
+    font-size: 12.5px;
+    line-height: 1.5;
+    letter-spacing: 0.15em;
+    text-transform: uppercase;
+    color: var(--dim);
   }
-  a:hover::after, a:focus-visible::after { transform: scaleX(1); }
-
-  header { padding-bottom: 26px; position: relative; }
-  .hero { display: flex; flex-direction: column; align-items: flex-start; gap: 18px; }
-  .hero-text { width: 100%; }
-  .portrait {
-    display: block;
-    width: 84px;
-    height: 84px;
-    border-radius: 12px;
-    object-fit: cover;
+  .display {
+    font-family: var(--display);
+    font-weight: 400;
+    text-transform: uppercase;
+    line-height: 0.92;
+    letter-spacing: 0.005em;
+    color: var(--bright);
+    margin: 0;
   }
-  header::after {
-    content: "";
-    position: absolute;
-    left: 0;
-    right: 0;
-    bottom: 0;
-    height: 1px;
-    background: var(--line);
-    transform: scaleX(1);
-    transform-origin: left;
+
+  /* top bar */
+  .bar {
+    position: sticky;
+    top: 0;
+    z-index: 20;
+    background: rgba(10, 10, 10, 0.86);
+    -webkit-backdrop-filter: blur(10px);
+    backdrop-filter: blur(10px);
+    border-bottom: 1px solid var(--line);
   }
-  h1 { font-size: clamp(2.05rem, 5vw, 2.7rem); line-height: 1.1; margin: 0 0 14px; letter-spacing: -0.015em; }
-  .lede { margin: 0 0 16px; max-width: 56ch; color: var(--body); }
-  .contact { margin: 0; color: var(--muted); font-size: 0.95rem; display: flex; flex-wrap: wrap; gap: 4px 18px; }
-  .shipped { margin: 10px 0 0; font-size: 0.88rem; color: var(--accent); display: flex; flex-wrap: wrap; align-items: baseline; gap: 4px 10px; }
-  .shipped .label { font-size: 0.72rem; font-weight: 700; text-transform: uppercase; letter-spacing: 0.11em; }
-
-  main { margin-top: 34px; }
-  h2 { font-size: 0.76rem; text-transform: uppercase; letter-spacing: 0.11em; color: var(--muted); font-weight: 700; margin: 0 0 6px; }
-  .note { color: var(--muted); font-size: 0.9rem; margin: 0 0 22px; max-width: 60ch; }
-
-  .cards { display: grid; grid-template-columns: 1fr; gap: 24px; }
-  .card {
+  .bar-in {
     display: flex;
-    flex-direction: column;
-    background: var(--card);
-    border: 1px solid var(--line);
-    border-radius: 6px;
-    overflow: hidden;
+    align-items: center;
+    justify-content: space-between;
+    gap: 16px;
+    max-width: 1180px;
+    margin: 0 auto;
+    padding: 15px 24px;
   }
-  .shot { display: block; border-bottom: 1px solid var(--line); background: #f2efe9; overflow: hidden; }
-  .shot::after { display: none; }
-  .shot img {
-    display: block;
-    width: 100%;
-    height: auto;
-    aspect-ratio: 16 / 10;
-    object-fit: cover;
-    object-position: top center;
-  }
-  .card .inner { display: flex; flex-direction: column; flex: 1; padding: 20px 22px 22px; }
-  .card h3 { font-size: 1.2rem; line-height: 1.3; margin: 0 0 8px; letter-spacing: -0.005em; }
-  .card p { margin: 0 0 12px; }
-  .card .lead { color: var(--ink); }
-  .card .detail { font-size: 0.95rem; color: var(--body); }
-  .card .tags { font-size: 0.85rem; color: var(--muted); margin-bottom: 14px; }
-  .card .links { margin: auto 0 0; font-size: 0.97rem; display: flex; gap: 20px; font-weight: 600; }
+  .brand { color: var(--bright); letter-spacing: 0.2em; }
+  nav { display: flex; gap: 22px; }
+  nav a { color: var(--dim); transition: color 180ms ease-out; }
+  nav a:hover, nav a:focus-visible { color: var(--accent); }
+  .nav-mid { display: none; }
 
-  .also { margin: 26px 0 0; font-size: 0.95rem; color: var(--body); }
-  .also a { margin-left: 14px; font-weight: 600; }
+  /* hero */
+  .hero {
+    max-width: 1180px;
+    margin: 0 auto;
+    padding: clamp(26px, 5vw, 56px) 24px clamp(22px, 4vw, 40px);
+    min-height: calc(100svh - 50px);
+    display: grid;
+    grid-template-rows: auto 1fr auto;
+    gap: clamp(22px, 4vw, 40px);
+  }
+  .hero-top { display: flex; justify-content: space-between; gap: 16px; }
+  .hero-mid { align-self: center; }
+  .hero-name { font-size: clamp(3.1rem, 18.6vw, 15rem); }
+  .hero-name .line { display: block; overflow: hidden; }
+  .hero-name .line > span { display: block; }
+  .hero-name em {
+    font-family: Georgia, "Times New Roman", serif;
+    font-style: italic;
+    font-size: 0.23em;
+    letter-spacing: 0;
+    text-transform: none;
+    color: var(--accent);
+    margin-left: 0.1em;
+  }
+  .hero-sub { margin: clamp(14px, 2.4vw, 22px) 0 0; color: var(--text); }
+  .hero-foot {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: space-between;
+    gap: 12px 24px;
+    border-top: 1px solid var(--line);
+    padding-top: 16px;
+  }
+  .hero-foot .shipped { color: var(--accent); }
+  .cue { display: inline-flex; align-items: center; gap: 10px; color: var(--dim); }
+  .cue-line { display: block; width: 46px; height: 1px; background: var(--accent); }
+  .cue:hover { color: var(--accent); }
 
-  footer { margin-top: 46px; padding-top: 18px; border-top: 1px solid var(--line); color: var(--muted); font-size: 0.9rem; }
-  footer p { margin: 0; display: flex; flex-wrap: wrap; gap: 4px 18px; }
+  /* ticker */
+  .ticker { border-top: 1px solid var(--line); border-bottom: 1px solid var(--line); overflow: hidden; }
+  .ticker-track { display: flex; justify-content: center; }
+  .ticker ul {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: center;
+    gap: 8px 20px;
+    list-style: none;
+    margin: 0;
+    padding: 13px 24px;
+    font-family: var(--mono);
+    font-size: 13px;
+    letter-spacing: 0.14em;
+    text-transform: uppercase;
+    color: var(--dim);
+  }
+  .ticker li { display: flex; gap: 20px; align-items: center; white-space: nowrap; }
+  .ticker li:last-child .sep { display: none; }
+  .ticker .sep { color: #3d3d39; }
+  .ticker ul + ul { display: none; }
 
-  @keyframes riseIn {
-    from { opacity: 0; transform: translateY(12px); }
-    to { opacity: 1; transform: translateY(0); }
+  /* sections */
+  section { max-width: 1180px; margin: 0 auto; padding: clamp(54px, 7vw, 90px) 24px; scroll-margin-top: 70px; }
+  .sec-head { display: flex; align-items: center; gap: 14px; margin-bottom: clamp(22px, 3.5vw, 40px); }
+  .sec-head .idx { color: var(--accent); }
+  .sec-head .rule { flex: 1; height: 1px; background: var(--line); }
+  .sec-title { font-size: clamp(2.5rem, 9vw, 6.2rem); margin-bottom: clamp(14px, 1.8vw, 20px); }
+  .mask { overflow: hidden; }
+  .mask > span { display: block; }
+
+  /* about */
+  .about-grid { display: grid; gap: clamp(24px, 4vw, 52px); grid-template-columns: 1fr; align-items: start; }
+  .about-fig { margin: 0; }
+  .about-fig img { width: 100%; height: auto; aspect-ratio: 4 / 5; object-fit: cover; }
+  .about-fig figcaption { margin-top: 12px; }
+  .statement {
+    font-family: var(--display);
+    text-transform: uppercase;
+    font-size: clamp(1.55rem, 4.2vw, 2.9rem);
+    line-height: 1.02;
+    color: var(--bright);
+    margin: 0 0 clamp(18px, 2.6vw, 26px);
   }
-  @keyframes heroTitle {
-    from { opacity: 0; transform: translateY(16px); clip-path: inset(0 0 100% 0); }
-    to { opacity: 1; transform: translateY(0); clip-path: inset(0 0 0 0); }
+  .about-body p { margin: 0 0 16px; max-width: 60ch; }
+  .meta { margin: clamp(24px, 3vw, 34px) 0 0; padding: 0; border-top: 1px solid var(--line); }
+  .meta > div { display: flex; flex-wrap: wrap; justify-content: space-between; gap: 4px 20px; padding: 12px 0; border-bottom: 1px solid var(--line); }
+  .meta dt { color: var(--dim); }
+  .meta dd {
+    margin: 0;
+    font-family: var(--mono);
+    font-size: 13.5px;
+    letter-spacing: 0.02em;
+    text-transform: none;
+    color: var(--bright);
   }
-  @keyframes ruleIn {
-    from { transform: scaleX(0); }
-    to { transform: scaleX(1); }
+  .meta dd a:hover { color: var(--accent); }
+
+  /* work */
+  .work-note { margin: 0 0 clamp(34px, 5vw, 56px); color: var(--dim); max-width: 660px; }
+  .project { display: grid; gap: clamp(18px, 3vw, 34px); grid-template-columns: 1fr; margin-bottom: clamp(52px, 7vw, 92px); }
+  .project:last-of-type { margin-bottom: 0; }
+  .shot { position: relative; display: block; overflow: hidden; border: 1px solid var(--line); background: #0f0f0f; }
+  .shot img { width: 100%; height: auto; aspect-ratio: 16 / 10; object-fit: cover; object-position: top center; }
+  .shot-label {
+    position: absolute;
+    left: 0;
+    bottom: 0;
+    padding: 9px 13px;
+    background: #0a0a0a;
+    border-top: 1px solid var(--line);
+    border-right: 1px solid var(--line);
+    color: var(--accent);
   }
-  @keyframes shotIn {
-    from { opacity: 0; }
-    to { opacity: 1; }
+  .p-index { color: var(--accent); margin: 0 0 12px; }
+  .p-name { font-size: clamp(1.9rem, 5vw, 3.2rem); margin: 0 0 14px; }
+  .p-body { max-width: 52ch; }
+  .p-lead { color: var(--bright); margin: 0 0 14px; }
+  .p-detail { margin: 0 0 16px; }
+  .stack { color: var(--dim); margin: 0 0 20px; }
+  .links { display: flex; flex-wrap: wrap; gap: 14px 26px; margin: 0; }
+  .links a { position: relative; padding-bottom: 4px; color: var(--bright); }
+  .links a::after { content: ""; position: absolute; left: 0; right: 0; bottom: 0; height: 1px; background: currentColor; opacity: 0.4; }
+  .links a:hover { color: var(--accent); }
+  .medvault { margin: clamp(38px, 5vw, 60px) 0 0; padding-top: clamp(22px, 3vw, 30px); border-top: 1px solid var(--line); }
+  .medvault p { margin: 0 0 14px; max-width: 66ch; }
+  .medvault strong { color: var(--bright); font-weight: 500; }
+
+  /* expertise */
+  .exp { list-style: none; margin: 0; padding: 0; border-top: 1px solid var(--line); }
+  .exp li { display: grid; grid-template-columns: 2.4em 1fr; gap: 4px 12px; padding: 22px 0; border-bottom: 1px solid var(--line); }
+  .exp .n { font-family: var(--mono); font-size: 12px; letter-spacing: 0.14em; color: var(--accent); padding-top: 4px; }
+  .exp h3 { padding-right: 1.2em; font-family: var(--display); text-transform: uppercase; font-size: clamp(1.1rem, 2.6vw, 1.55rem); letter-spacing: 0.02em; font-weight: 400; color: var(--bright); margin: 0; line-height: 1.1; }
+  .exp p { grid-column: 2; margin: 6px 0 0; max-width: 62ch; }
+
+  /* contact */
+  .contact-big { font-size: clamp(2.1rem, 8.2vw, 5.6rem); line-height: 0.96; margin: 0 0 clamp(24px, 3.5vw, 40px); }
+  .brk { display: none; }
+  .contact-big em {
+    font-family: Georgia, "Times New Roman", serif;
+    font-style: italic;
+    text-transform: none;
+    font-size: 0.46em;
+    letter-spacing: 0;
+    line-height: 1;
+    vertical-align: 0.06em;
+    color: var(--accent);
   }
-  @keyframes fadeIn {
-    from { opacity: 0; }
-    to { opacity: 1; }
+  .contact-line { margin: 0 0 clamp(24px, 3vw, 32px); max-width: 56ch; color: var(--bright); }
+  .contact-rows { display: grid; gap: 0; border-top: 1px solid var(--line); }
+  .contact-rows a {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: baseline;
+    justify-content: space-between;
+    gap: 4px 20px;
+    padding: 18px 0;
+    border-bottom: 1px solid var(--line);
+    font-family: var(--mono);
+    font-size: 16px;
+    letter-spacing: 0.03em;
+    text-transform: none;
+    color: var(--bright);
   }
-  /* Motion lives here only: every rule above is the final, visible state.
-     A browser without animation support, or one that fails to parse these
-     keyframes, still renders the whole page. */
+  .contact-rows a span.k { color: var(--dim); font-size: 12.5px; letter-spacing: 0.15em; text-transform: uppercase; }
+  .contact-rows a:hover { color: var(--accent); }
+
+  footer { border-top: 1px solid var(--line); }
+  .foot-in {
+    max-width: 1180px;
+    margin: 0 auto;
+    padding: 24px 24px 40px;
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: space-between;
+    gap: 10px 28px;
+  }
+  .foot-in a:hover { color: var(--accent); }
+
+  @media (max-width: 480px) {
+    .brk { display: inline; }
+  }
+  @media (min-width: 600px) {
+    .nav-mid { display: inline; }
+  }
+  @media (min-width: 820px) {
+    .about-grid { grid-template-columns: 0.44fr 0.56fr; }
+    .exp li { grid-template-columns: 3.2em 17.5em 1fr; align-items: start; }
+    .exp p { grid-column: 3; margin-top: 4px; }
+  }
+  @media (min-width: 900px) {
+    .project { grid-template-columns: 1.05fr 0.95fr; align-items: start; }
+    .project:nth-child(even) .shot { order: 2; }
+  }
+
+  /* Motion. Every rule outside these media queries is the final, visible
+     state. If none of the animation below ever runs, the page is complete. */
   @media (prefers-reduced-motion: no-preference) {
-    a::after { transition: transform 200ms ease-out; }
-    header::after { animation: ruleIn 300ms ease-out 700ms both; }
-    h1 { animation: heroTitle 450ms cubic-bezier(0.2, 0.7, 0.2, 1) both; }
-    .lede { animation: riseIn 300ms cubic-bezier(0.2, 0.7, 0.2, 1) 200ms both; }
-    .contact { animation: riseIn 300ms cubic-bezier(0.2, 0.7, 0.2, 1) 400ms both; }
-    .shipped { animation: riseIn 260ms cubic-bezier(0.2, 0.7, 0.2, 1) 560ms both; }
-    .portrait { animation: fadeIn 240ms cubic-bezier(0.2, 0.7, 0.2, 1) 480ms both; }
-    .card {
-      animation: riseIn 420ms cubic-bezier(0.2, 0.7, 0.2, 1) both;
-      transition: transform 200ms ease-out, border-color 200ms ease-out;
-    }
-    .cards .card:nth-child(1) { animation-delay: 380ms; }
-    .cards .card:nth-child(2) { animation-delay: 460ms; }
-    .cards .card:nth-child(3) { animation-delay: 540ms; }
-    .cards .card:nth-child(4) { animation-delay: 620ms; }
-    .card:hover, .card:focus-within { transform: translateY(-2px); border-color: var(--accent); }
-    .shot img {
-      transition: transform 200ms ease-out;
-      animation: shotIn 120ms ease-out both;
-    }
-    .card:hover .shot img { transform: scale(1.02); }
+    html { scroll-behavior: smooth; }
+
+    @keyframes heroLine { from { transform: translateY(112%); } to { transform: translateY(0); } }
+    @keyframes riseIn { from { opacity: 0; transform: translateY(14px); } to { opacity: 1; transform: translateY(0); } }
+
+    .hero-name .line > span { animation: heroLine 900ms cubic-bezier(0.16, 0.8, 0.24, 1) both; }
+    .hero-name .line:nth-child(2) > span { animation-delay: 90ms; }
+    .hero-top { animation: riseIn 700ms cubic-bezier(0.2, 0.7, 0.2, 1) 120ms both; }
+    .hero-sub { animation: riseIn 700ms cubic-bezier(0.2, 0.7, 0.2, 1) 320ms both; }
+    .hero-foot { animation: riseIn 700ms cubic-bezier(0.2, 0.7, 0.2, 1) 460ms both; }
+
+    .ticker-track { justify-content: flex-start; width: max-content; animation: tickerScroll 46s linear infinite; }
+    @keyframes tickerScroll { from { transform: translateX(0); } to { transform: translateX(-50%); } }
+    .ticker ul { flex-wrap: nowrap; }
+    .ticker ul + ul { display: flex; }
+
+    /* scroll reveals: only enabled once the observer is running, and only for
+       elements that start below the fold */
+    html.js-reveal .reveal { opacity: 0; transform: translateY(24px); transition: opacity 700ms cubic-bezier(0.2, 0.7, 0.2, 1), transform 700ms cubic-bezier(0.2, 0.7, 0.2, 1); }
+    html.js-reveal .reveal.is-in { opacity: 1; transform: translateY(0); }
+    html.js-reveal .mask > span { transform: translateY(105%); transition: transform 900ms cubic-bezier(0.16, 0.8, 0.24, 1); }
+    html.js-reveal .mask.is-in > span { transform: translateY(0); }
+
+    .shot img { transition: transform 600ms cubic-bezier(0.2, 0.7, 0.2, 1); }
+    .shot:hover img { transform: scale(1.035); }
+    .shot-label { opacity: 0; transform: translateY(8px); transition: opacity 300ms ease-out, transform 300ms ease-out; }
+    .shot:hover .shot-label { opacity: 1; transform: translateY(0); }
+
+    .links a::after { opacity: 1; transform: scaleX(0); transform-origin: left; transition: transform 320ms ease-out; }
+    .links a:hover::after { transform: scaleX(1); }
   }
 
   @media (prefers-reduced-motion: reduce) {
-    *, *::before, *::after {
-      animation: none !important;
-      transition: none !important;
-    }
-    .card:hover, .card:focus-within { transform: none; }
-    .card:hover .shot img { transform: none; }
-  }
-
-  @media (min-width: 720px) {
-    .hero { flex-direction: row; gap: 26px; }
-    .portrait { width: 104px; height: 104px; flex: none; margin-top: 3px; }
-    .wrap { padding: 60px 28px 44px; }
-    main { margin-top: 42px; }
-    .cards { grid-template-columns: 1fr 1fr; gap: 26px; }
-    .card .inner { padding: 22px 24px 24px; }
+    *, *::before, *::after { animation: none !important; transition: none !important; }
+    .shot:hover img { transform: none; }
   }
 </style>
 </head>
 <body>
-<div class="wrap">
 
-  <header>
-    <div class="hero">
-      <img class="portrait" src="images/rehan-320.webp" srcset="images/rehan-160.webp 160w, images/rehan-320.webp 320w" sizes="(max-width: 719px) 84px, 104px" width="320" height="320" alt="Mohammed Rehan">
-      <div class="hero-text">
-        <h1>Mohammed Rehan</h1>
-        <p class="lede">Third-semester Information Science (ISE) student at PESITM. I build small web apps that do one thing properly, and I am looking for an internship where I can ship real features.</p>
-        <p class="contact"><span>Bengaluru, India</span><span><a href="mailto:djmohammedrehan@gmail.com">djmohammedrehan@gmail.com</a></span><span><a href="https://github.com/dj-mohammed-rehan">github.com/dj-mohammed-rehan</a></span></p>
-        <p class="shipped"><span class="label">Last shipped</span><span>PaperRank, 12 December 2026</span></p>
+<div class="bar">
+  <div class="bar-in">
+    <a class="brand mono" href="#top">Mohammed Rehan</a>
+    <nav class="mono" aria-label="Sections">
+      <a class="nav-mid" href="#work">Work</a>
+      <a class="nav-mid" href="#about">About</a>
+      <a class="nav-mid" href="#expertise">Expertise</a>
+      <a href="#contact">Contact</a>
+    </nav>
+  </div>
+</div>
+
+<header class="hero" id="top">
+  <div class="hero-top mono">
+    <span>Portfolio 2026</span>
+    <span>Bengaluru, India</span>
+  </div>
+
+  <div class="hero-mid">
+    <h1 class="hero-name display">
+      <span class="line"><span>Mohammed</span></span>
+      <span class="line"><span>Rehan <em>builds.</em></span></span>
+    </h1>
+    <p class="hero-sub mono">Third semester, ISE, PESITM</p>
+  </div>
+
+  <div class="hero-foot">
+    <p class="shipped mono">Last shipped, PaperRank, 12 December 2026</p>
+    <a class="cue mono" href="#work"><span>Scroll</span><span class="cue-line" aria-hidden="true"></span></a>
+  </div>
+</header>
+
+<div class="ticker">
+  <div class="ticker-track">
+    <ul>
+      <li>HTML<span class="sep" aria-hidden="true">/</span></li>
+      <li>CSS<span class="sep" aria-hidden="true">/</span></li>
+      <li>JavaScript<span class="sep" aria-hidden="true">/</span></li>
+      <li>Java<span class="sep" aria-hidden="true">/</span></li>
+      <li>Spring Boot<span class="sep" aria-hidden="true">/</span></li>
+      <li>Node.js<span class="sep" aria-hidden="true">/</span></li>
+      <li>Gemini API<span class="sep" aria-hidden="true">/</span></li>
+      <li>GitHub Pages<span class="sep" aria-hidden="true">/</span></li>
+      <li>Render<span class="sep" aria-hidden="true">/</span></li>
+    </ul>
+    <ul aria-hidden="true">
+      <li>HTML<span class="sep">/</span></li>
+      <li>CSS<span class="sep">/</span></li>
+      <li>JavaScript<span class="sep">/</span></li>
+      <li>Java<span class="sep">/</span></li>
+      <li>Spring Boot<span class="sep">/</span></li>
+      <li>Node.js<span class="sep">/</span></li>
+      <li>Gemini API<span class="sep">/</span></li>
+      <li>GitHub Pages<span class="sep">/</span></li>
+      <li>Render<span class="sep">/</span></li>
+    </ul>
+  </div>
+</div>
+
+<main>
+
+  <section id="about" aria-labelledby="about-title">
+    <div class="sec-head mono reveal">
+      <span class="idx">01</span>
+      <span id="about-title">About</span>
+      <span class="rule" aria-hidden="true"></span>
+    </div>
+
+    <div class="about-grid">
+      <figure class="about-fig reveal">
+        <img src="images/portrait-600.webp" srcset="images/portrait-400.webp 400w, images/portrait-600.webp 600w" sizes="(max-width: 819px) 100vw, 460px" width="600" height="750" alt="Mohammed Rehan">
+        <figcaption class="mono">Mohammed Rehan, Bengaluru</figcaption>
+      </figure>
+
+      <div class="about-body reveal">
+        <p class="statement">I build things that have to work for someone.</p>
+        <p>Third-semester Information Science (ISE) student at PESITM. I build small web apps that do one thing properly, and I am looking for an internship where I can ship real features.</p>
+        <p>Most of what I know came from building for other people: a ranking tool my classmates open the night before an exam, a link checker that has to admit what it could not check, and a tutor that teaches in five languages.</p>
+
+        <dl class="meta mono">
+          <div><dt>Based in</dt><dd>Bengaluru, India</dd></div>
+          <div><dt>Email</dt><dd><a href="mailto:djmohammedrehan@gmail.com">djmohammedrehan@gmail.com</a></dd></div>
+          <div><dt>GitHub</dt><dd><a href="https://github.com/dj-mohammed-rehan">github.com/dj-mohammed-rehan</a></dd></div>
+        </dl>
       </div>
     </div>
-  </header>
+  </section>
 
-  <main>
-    <section aria-labelledby="work">
-      <h2 id="work">Projects</h2>
-      <p class="note">Two of these run on Render's free tier. If one does not load, wait up to a minute while the instance wakes.</p>
+  <section id="work" aria-labelledby="work-title">
+    <div class="sec-head mono reveal">
+      <span class="idx">02</span>
+      <span id="work-title">Work</span>
+      <span class="rule" aria-hidden="true"></span>
+    </div>
 
-      <div class="cards">
+    <h2 class="sec-title display mask"><span>Work</span></h2>
 
-        <article class="card">
-          <a class="shot" href="https://dj-mohammed-rehan.github.io/paperrank/" tabindex="-1" aria-hidden="true">
-            <img src="images/paperrank.webp" width="1280" height="800" alt="PaperRank showing a ranked list of Data Structures topics with weight sliders">
-          </a>
-          <div class="inner">
-            <h3>PaperRank</h3>
-            <p class="lead">Ranks the topics your past question papers actually asked, and shows the questions behind every rank. It counts what old papers asked. It does not predict the next paper.</p>
-            <p class="detail">Upload PDFs or phone photos for one subject. Each topic gets three numbers, frequency, marks and recency, where every older session counts 0.8 times the next. Seven real VTU Data Structures papers are loaded as a demo. Text extraction and OCR run inside the browser tab, so the papers are never uploaded.</p>
-            <p class="tags">HTML, CSS, JavaScript, in-browser OCR, GitHub Pages</p>
-            <p class="links"><a href="https://dj-mohammed-rehan.github.io/paperrank/">Live site</a><a href="https://github.com/dj-mohammed-rehan/paperrank">Code</a></p>
-          </div>
-        </article>
+    <p class="work-note mono reveal">Four projects, all live. Two run on Render's free tier: if one does not load, wait up to a minute while the instance wakes.</p>
 
-        <article class="card">
-          <a class="shot" href="https://cybershield-g0d7.onrender.com" tabindex="-1" aria-hidden="true">
-            <img src="images/cybershield-java.webp" width="1280" height="800" alt="CyberShield Java home screen: Check a link before you open it">
-          </a>
-          <div class="inner">
-            <h3>CyberShield Java</h3>
-            <p class="lead">A Spring Boot app that scans a link, message, email or QR code and shows the fraud indicators it found, with awareness guides, a quiz and a fraud report log.</p>
-            <p class="detail">The scanner checks the domain's real registration date through RDAP, the redirect chain, a blocklist and lookalike distance, then lists every check it could not run. It never tells you a site is safe. Eight guides, a twelve-question quiz and an admin console sit behind it.</p>
-            <p class="tags">Java 17, Spring Boot, MySQL, Render</p>
-            <p class="links"><a href="https://cybershield-g0d7.onrender.com">Live site</a><a href="https://github.com/dj-mohammed-rehan/cybershield-java">Code</a></p>
-          </div>
-        </article>
-
-        <article class="card">
-          <a class="shot" href="https://every-learner-tutor-us.onrender.com" tabindex="-1" aria-hidden="true">
-            <img src="images/every-learner-tutor.webp" width="1280" height="800" alt="Every Learner Tutor asking three diagnostic questions about photosynthesis">
-          </a>
-          <div class="inner">
-            <h3>Every Learner Tutor</h3>
-            <p class="lead">An AI tutor that finds where a learner is stuck, teaches in their own language, then sets a graded test and re-teaches until they pass.</p>
-            <p class="detail">Five languages: English, Hindi, Kannada, Tamil and Telugu. Built for the Homingo hackathon on free tiers only. Gemini does the teaching, Render hosts it, and a GitHub Action pings the site every 10 minutes so the free instance stays awake.</p>
-            <p class="tags">Node.js, Gemini API, Render</p>
-            <p class="links"><a href="https://every-learner-tutor-us.onrender.com">Live site</a><a href="https://github.com/dj-mohammed-rehan/every-learner-tutor">Code</a></p>
-          </div>
-        </article>
-
-        <article class="card">
-          <a class="shot" href="https://dj-mohammed-rehan.github.io/cybershield/" tabindex="-1" aria-hidden="true">
-            <img src="images/cybershield-site.webp" width="1280" height="800" alt="CyberShield site home screen explaining how digital frauds work">
-          </a>
-          <div class="inner">
-            <h3>CyberShield site</h3>
-            <p class="lead">A static cyber safety site for Indian users: the frauds reported most often, ten plain rules, and a quiz that scores you.</p>
-            <p class="detail">Covers UPI and OTP fraud and digital arrest calls, and the reporting order that matters: call your bank first, then 1930, the national cybercrime helpline. Three pages, no framework, no trackers.</p>
-            <p class="tags">HTML, CSS, JavaScript, GitHub Pages</p>
-            <p class="links"><a href="https://dj-mohammed-rehan.github.io/cybershield/">Live site</a><a href="https://github.com/dj-mohammed-rehan/cybershield">Code</a></p>
-          </div>
-        </article>
-
+    <article class="project reveal">
+      <a class="shot" href="https://dj-mohammed-rehan.github.io/paperrank/" tabindex="-1" aria-hidden="true">
+        <img src="images/paperrank.webp" width="1280" height="800" alt="PaperRank showing a ranked list of Data Structures topics">
+        <span class="shot-label mono">PaperRank, live site</span>
+      </a>
+      <div class="p-body">
+        <p class="p-index mono">01</p>
+        <h3 class="p-name display">PaperRank</h3>
+        <p class="p-lead">Ranks the topics your past question papers actually asked, and shows the questions behind every rank. It counts what old papers asked. It does not predict the next paper.</p>
+        <p class="p-detail">Upload PDFs or phone photos for one subject. Each topic gets three numbers, frequency, marks and recency, where every older session counts 0.8 times the next. Seven real VTU Data Structures papers are loaded as a demo. Text extraction and OCR run inside the browser tab, so the papers are never uploaded.</p>
+        <p class="stack mono">HTML, CSS, JavaScript, in-browser OCR, GitHub Pages</p>
+        <p class="links mono"><a href="https://dj-mohammed-rehan.github.io/paperrank/">Live site</a><a href="https://github.com/dj-mohammed-rehan/paperrank">Code</a></p>
       </div>
+    </article>
 
-      <p class="also">Also on GitHub: <strong>MedVault</strong>, a digital health record prototype with QR-linked patient views. The live demo runs on fictional data only.<a href="https://dj-mohammed-rehan.github.io/medvault/">Demo</a><a href="https://github.com/dj-mohammed-rehan/medvault">Code</a></p>
-    </section>
-  </main>
+    <article class="project reveal">
+      <a class="shot" href="https://cybershield-g0d7.onrender.com" tabindex="-1" aria-hidden="true">
+        <img src="images/cybershield-java.webp" width="1280" height="800" alt="CyberShield Java home screen: Check a link before you open it">
+        <span class="shot-label mono">CyberShield Java, live site</span>
+      </a>
+      <div class="p-body">
+        <p class="p-index mono">02</p>
+        <h3 class="p-name display">CyberShield Java</h3>
+        <p class="p-lead">A Spring Boot app that scans a link, message, email or QR code and shows the fraud indicators it found, with awareness guides, a quiz and a fraud report log.</p>
+        <p class="p-detail">The scanner checks the domain's real registration date through RDAP, the redirect chain, a blocklist and lookalike distance, then lists every check it could not run. It never tells you a site is safe. Eight guides, a twelve-question quiz and an admin console sit behind it.</p>
+        <p class="stack mono">Java 17, Spring Boot, MySQL, Render</p>
+        <p class="links mono"><a href="https://cybershield-g0d7.onrender.com">Live site</a><a href="https://github.com/dj-mohammed-rehan/cybershield-java">Code</a></p>
+      </div>
+    </article>
 
-  <footer>
-    <p><span>Mohammed Rehan</span><span><a href="mailto:djmohammedrehan@gmail.com">djmohammedrehan@gmail.com</a></span><span><a href="https://github.com/dj-mohammed-rehan">GitHub</a></span><span>2026</span></p>
-  </footer>
+    <article class="project reveal">
+      <a class="shot" href="https://every-learner-tutor-us.onrender.com" tabindex="-1" aria-hidden="true">
+        <img src="images/every-learner-tutor.webp" width="1280" height="800" alt="Every Learner Tutor asking three diagnostic questions about photosynthesis">
+        <span class="shot-label mono">Every Learner Tutor, live site</span>
+      </a>
+      <div class="p-body">
+        <p class="p-index mono">03</p>
+        <h3 class="p-name display">Every Learner Tutor</h3>
+        <p class="p-lead">An AI tutor that finds where a learner is stuck, teaches in their own language, then sets a graded test and re-teaches until they pass.</p>
+        <p class="p-detail">Five languages: English, Hindi, Kannada, Tamil and Telugu. Built for the Homingo hackathon on free tiers only. Gemini does the teaching, Render hosts it, and a GitHub Action pings the site every 10 minutes so the free instance stays awake.</p>
+        <p class="stack mono">Node.js, Gemini API, Render</p>
+        <p class="links mono"><a href="https://every-learner-tutor-us.onrender.com">Live site</a><a href="https://github.com/dj-mohammed-rehan/every-learner-tutor">Code</a></p>
+      </div>
+    </article>
 
-</div>
+    <article class="project reveal">
+      <a class="shot" href="https://dj-mohammed-rehan.github.io/cybershield/" tabindex="-1" aria-hidden="true">
+        <img src="images/cybershield-site.webp" width="1280" height="800" alt="CyberShield site home screen explaining how digital frauds work">
+        <span class="shot-label mono">CyberShield site, live site</span>
+      </a>
+      <div class="p-body">
+        <p class="p-index mono">04</p>
+        <h3 class="p-name display">CyberShield site</h3>
+        <p class="p-lead">A static cyber safety site for Indian users: the frauds reported most often, ten plain rules, and a quiz that scores you.</p>
+        <p class="p-detail">Covers UPI and OTP fraud and digital arrest calls, and the reporting order that matters: call your bank first, then 1930, the national cybercrime helpline. Three pages, no framework, no trackers.</p>
+        <p class="stack mono">HTML, CSS, JavaScript, GitHub Pages</p>
+        <p class="links mono"><a href="https://dj-mohammed-rehan.github.io/cybershield/">Live site</a><a href="https://github.com/dj-mohammed-rehan/cybershield">Code</a></p>
+      </div>
+    </article>
+
+    <div class="medvault reveal">
+      <p>Also on GitHub: <strong>MedVault</strong>, a digital health record prototype with QR-linked patient views. The live demo runs on fictional data only.</p>
+      <p class="links mono"><a href="https://dj-mohammed-rehan.github.io/medvault/">Demo</a><a href="https://github.com/dj-mohammed-rehan/medvault">Code</a></p>
+    </div>
+  </section>
+
+  <section id="expertise" aria-labelledby="expertise-title">
+    <div class="sec-head mono reveal">
+      <span class="idx">03</span>
+      <span id="expertise-title">Expertise</span>
+      <span class="rule" aria-hidden="true"></span>
+    </div>
+
+    <h2 class="sec-title display mask"><span>Expertise</span></h2>
+
+    <ul class="exp">
+      <li class="reveal">
+        <span class="n">01</span>
+        <h3>Front end, hand-written</h3>
+        <p>HTML and CSS written by hand, plain JavaScript where it earns its place. This page has no framework, no build step and one font.</p>
+      </li>
+      <li class="reveal">
+        <span class="n">02</span>
+        <h3>Java and Spring Boot</h3>
+        <p>REST controllers, JPA entities, MySQL and role-based admin screens, packaged as a jar and deployed to Render.</p>
+      </li>
+      <li class="reveal">
+        <span class="n">03</span>
+        <h3>Work in the browser</h3>
+        <p>Text extraction, OCR and scoring that run inside the tab, so a user's papers never leave the device.</p>
+      </li>
+      <li class="reveal">
+        <span class="n">04</span>
+        <h3>Deployment</h3>
+        <p>GitHub Pages for static sites, Render for Spring Boot and Node, and a scheduled GitHub Action that pings a free instance so it stays awake.</p>
+      </li>
+      <li class="reveal">
+        <span class="n">05</span>
+        <h3>Checking, not guessing</h3>
+        <p>RDAP registration dates, redirect chains and lookalike scoring, with every check that could not run listed on the page instead of hidden.</p>
+      </li>
+    </ul>
+  </section>
+
+  <section id="contact" aria-labelledby="contact-title">
+    <div class="sec-head mono reveal">
+      <span class="idx">04</span>
+      <span id="contact-title">Contact</span>
+      <span class="rule" aria-hidden="true"></span>
+    </div>
+
+    <h2 class="contact-big display mask"><span>Let's build<br class="brk"> <em>something</em> that works.</span></h2>
+
+    <p class="contact-line reveal">I am looking for an internship where I can ship real features. Email is the fastest way to reach me, and I answer from Bengaluru.</p>
+
+    <div class="contact-rows mono reveal">
+      <a href="mailto:djmohammedrehan@gmail.com"><span class="k">Email</span><span>djmohammedrehan@gmail.com</span></a>
+      <a href="https://github.com/dj-mohammed-rehan"><span class="k">GitHub</span><span>github.com/dj-mohammed-rehan</span></a>
+    </div>
+  </section>
+
+</main>
+
+<footer>
+  <div class="foot-in mono">
+    <span>Mohammed Rehan, 2026</span>
+    <span>Hand-written HTML and CSS. No framework, no build step.</span>
+    <a href="#top">Back to top</a>
+  </div>
+</footer>
+
+<script>
+(function () {
+  var els = [].slice.call(document.querySelectorAll('.reveal, .mask'));
+  if (!els.length || !('IntersectionObserver' in window)) return;
+
+  var fold = window.innerHeight || 800;
+  var below = els.filter(function (el) {
+    return el.getBoundingClientRect().top > fold * 0.9;
+  });
+  if (!below.length) return;
+
+  document.documentElement.classList.add('js-reveal');
+  els.forEach(function (el) {
+    if (below.indexOf(el) === -1) el.classList.add('is-in');
+  });
+
+  var io = new IntersectionObserver(function (entries) {
+    entries.forEach(function (entry) {
+      if (entry.isIntersecting) {
+        entry.target.classList.add('is-in');
+        io.unobserve(entry.target);
+      }
+    });
+  }, { rootMargin: '0px 0px -12% 0px', threshold: 0.01 });
+
+  below.forEach(function (el) { io.observe(el); });
+
+  setTimeout(function () {
+    below.forEach(function (el) { el.classList.add('is-in'); });
+  }, 4000);
+})();
+</script>
+
 </body>
 </html>
