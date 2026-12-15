@@ -1,0 +1,130 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Mohammed Rehan - Information Science student, Bengaluru</title>
+<meta name="description" content="Mohammed Rehan builds small web apps. PaperRank, CyberShield, Every Learner Tutor, and more, with live links and source.">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' fill='%230f4c3a'/%3E%3Ctext x='32' y='45' font-family='Georgia,serif' font-size='38' fill='%23fcfbf9' text-anchor='middle'%3ER%3C/text%3E%3C/svg%3E">
+<style>
+  :root {
+    --ink: #1b1b1b;
+    --muted: #5d5a55;
+    --line: #e2ded6;
+    --paper: #fcfbf9;
+    --card: #ffffff;
+    --accent: #0f4c3a;
+  }
+  * { box-sizing: border-box; }
+  html { -webkit-text-size-adjust: 100%; }
+  body {
+    margin: 0;
+    background: var(--paper);
+    color: var(--ink);
+    font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+    font-size: 17px;
+    line-height: 1.55;
+  }
+  .wrap { max-width: 780px; margin: 0 auto; padding: 40px 20px 32px; }
+  a { color: var(--accent); text-decoration: underline; text-underline-offset: 2px; }
+  a:hover { color: #0a3327; }
+  h1 { font-size: 2rem; line-height: 1.15; margin: 0 0 12px; letter-spacing: -0.01em; }
+  h2 { font-size: 0.8rem; text-transform: uppercase; letter-spacing: 0.09em; color: var(--muted); font-weight: 600; margin: 0 0 4px; }
+  .lede { margin: 0 0 14px; max-width: 60ch; }
+  .contact { margin: 0; color: var(--muted); font-size: 0.95rem; display: flex; flex-wrap: wrap; gap: 4px 16px; }
+  main { margin-top: 36px; }
+  .note { color: var(--muted); font-size: 0.9rem; margin: 8px 0 18px; max-width: 62ch; }
+  .cards { display: grid; grid-template-columns: 1fr; gap: 16px; }
+  .card {
+    background: var(--card);
+    border: 1px solid var(--line);
+    border-radius: 4px;
+    padding: 20px 20px 18px;
+  }
+  .card h3 { font-size: 1.15rem; margin: 0 0 8px; line-height: 1.3; }
+  .card p { margin: 0 0 10px; }
+  .card .detail { font-size: 0.95rem; color: #3c3a36; }
+  .card .tags { font-size: 0.85rem; color: var(--muted); letter-spacing: 0.01em; }
+  .card .links { margin: 0; font-size: 0.95rem; }
+  .card .links a { margin-right: 16px; }
+  .also { margin: 22px 0 0; font-size: 0.95rem; color: #3c3a36; }
+  .also a { margin-left: 12px; }
+  footer {
+    margin-top: 44px;
+    padding-top: 16px;
+    border-top: 1px solid var(--line);
+    color: var(--muted);
+    font-size: 0.9rem;
+  }
+  footer p { margin: 0; display: flex; flex-wrap: wrap; gap: 4px 16px; }
+  @media (min-width: 640px) {
+    .wrap { padding: 56px 28px 40px; }
+    h1 { font-size: 2.4rem; }
+    .cards { grid-template-columns: 1fr 1fr; }
+  }
+  @media (min-width: 900px) {
+    .card .detail { font-size: 0.92rem; }
+  }
+</style>
+</head>
+<body>
+<div class="wrap">
+
+  <header>
+    <h1>Mohammed Rehan</h1>
+    <p class="lede">Third-semester Information Science (ISE) student at PESITM. I build small web apps that do one thing properly, and I am looking for an internship where I can ship real features.</p>
+    <p class="contact"><span>Bengaluru, India</span><span><a href="mailto:djmohammedrehan@gmail.com">djmohammedrehan@gmail.com</a></span><span><a href="https://github.com/dj-mohammed-rehan">github.com/dj-mohammed-rehan</a></span></p>
+  </header>
+
+  <main>
+    <section aria-labelledby="work">
+      <h2 id="work">Projects</h2>
+      <p class="note">Two of these run on Render's free tier. If one does not load, wait up to a minute while the instance wakes.</p>
+
+      <div class="cards">
+
+        <article class="card">
+          <h3>PaperRank</h3>
+          <p>Ranks the topics your past question papers actually asked, and shows the questions behind every rank. It counts what old papers asked. It does not predict the next paper.</p>
+          <p class="detail">Upload PDFs or phone photos for one subject. Each topic gets three numbers, frequency, marks and recency, where every older session counts 0.8 times the next. Seven real VTU Data Structures papers are loaded as a demo. Text extraction and OCR run inside the browser tab, so the papers are never uploaded.</p>
+          <p class="tags">HTML, CSS, JavaScript, in-browser OCR, GitHub Pages</p>
+          <p class="links"><a href="https://dj-mohammed-rehan.github.io/paperrank/">Live site</a><a href="https://github.com/dj-mohammed-rehan/paperrank">Code</a></p>
+        </article>
+
+        <article class="card">
+          <h3>CyberShield Java</h3>
+          <p>A Spring Boot app that scans a link, message, email or QR code and shows the fraud indicators it found, with awareness guides, a quiz and a fraud report log.</p>
+          <p class="detail">The scanner checks the domain's real registration date through RDAP, the redirect chain, a blocklist and lookalike distance, then lists every check it could not run. It never tells you a site is safe. Eight guides, a twelve-question quiz and an admin console sit behind it.</p>
+          <p class="tags">Java 17, Spring Boot, MySQL, Render</p>
+          <p class="links"><a href="https://cybershield-g0d7.onrender.com">Live site</a><a href="https://github.com/dj-mohammed-rehan/cybershield-java">Code</a></p>
+        </article>
+
+        <article class="card">
+          <h3>Every Learner Tutor</h3>
+          <p>An AI tutor that finds where a learner is stuck, teaches in their own language, then sets a graded test and re-teaches until they pass.</p>
+          <p class="detail">Five languages: English, Hindi, Kannada, Tamil and Telugu. Built for the Homingo hackathon on free tiers only. Gemini does the teaching, Render hosts it, and a GitHub Action pings the site every 10 minutes so the free instance stays awake.</p>
+          <p class="tags">Node.js, Gemini API, Render</p>
+          <p class="links"><a href="https://every-learner-tutor-us.onrender.com">Live site</a><a href="https://github.com/dj-mohammed-rehan/every-learner-tutor">Code</a></p>
+        </article>
+
+        <article class="card">
+          <h3>CyberShield site</h3>
+          <p>A static cyber safety site for Indian users: the frauds reported most often, ten plain rules, and a quiz that scores you.</p>
+          <p class="detail">Covers UPI and OTP fraud and digital arrest calls, and the reporting order that matters: call your bank first, then 1930, the national cybercrime helpline. Three pages, no framework, no trackers.</p>
+          <p class="tags">HTML, CSS, JavaScript, GitHub Pages</p>
+          <p class="links"><a href="https://dj-mohammed-rehan.github.io/cybershield/">Live site</a><a href="https://github.com/dj-mohammed-rehan/cybershield">Code</a></p>
+        </article>
+
+      </div>
+
+      <p class="also">Also on GitHub: <strong>MedVault</strong>, a digital health record prototype with QR-linked patient views. The live demo runs on fictional data only.<a href="https://dj-mohammed-rehan.github.io/medvault/">Demo</a><a href="https://github.com/dj-mohammed-rehan/medvault">Code</a></p>
+    </section>
+  </main>
+
+  <footer>
+    <p><span>Mohammed Rehan</span><span><a href="mailto:djmohammedrehan@gmail.com">djmohammedrehan@gmail.com</a></span><span><a href="https://github.com/dj-mohammed-rehan">GitHub</a></span><span>2026</span></p>
+  </footer>
+
+</div>
+</body>
+</html>
