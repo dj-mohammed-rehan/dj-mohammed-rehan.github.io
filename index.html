@@ -258,6 +258,37 @@
   .medvault p { margin: 0 0 14px; max-width: 66ch; }
   .medvault strong { color: var(--bright); font-weight: 500; }
 
+  /* repositories */
+  .repos-note { margin: 0 0 clamp(28px, 4vw, 44px); color: var(--dim); max-width: 660px; }
+  .rlist { list-style: none; margin: 0; padding: 0; border-top: 1px solid var(--line); }
+  .rlist li { display: grid; gap: 6px; padding: 18px 0; border-bottom: 1px solid var(--line); }
+  .r-head { display: flex; flex-wrap: wrap; align-items: baseline; gap: 6px 12px; }
+  .r-name { font-family: var(--mono); font-size: 14px; letter-spacing: 0.04em; color: var(--bright); }
+  .r-name:hover { color: var(--accent); }
+  .r-tag {
+    font-family: var(--mono);
+    font-size: 11px;
+    letter-spacing: 0.14em;
+    text-transform: uppercase;
+    color: var(--dim);
+    border: 1px solid var(--line);
+    padding: 1px 7px;
+    white-space: nowrap;
+  }
+  .r-desc { display: block; max-width: 68ch; }
+  .r-meta {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 4px 16px;
+    font-family: var(--mono);
+    font-size: 12px;
+    letter-spacing: 0.12em;
+    text-transform: uppercase;
+    color: var(--dim);
+  }
+  .r-meta a { color: var(--bright); }
+  .r-meta a:hover { color: var(--accent); }
+
   /* expertise */
   .exp { list-style: none; margin: 0; padding: 0; border-top: 1px solid var(--line); }
   .exp li { display: grid; grid-template-columns: 2.4em 1fr; gap: 4px 12px; padding: 22px 0; border-bottom: 1px solid var(--line); }
@@ -319,6 +350,11 @@
     .about-grid { grid-template-columns: 0.44fr 0.56fr; }
     .exp li { grid-template-columns: 3.2em 17.5em 1fr; align-items: start; }
     .exp p { grid-column: 3; margin-top: 4px; }
+  }
+  @media (min-width: 820px) {
+    .rlist li { grid-template-columns: 1fr auto; align-items: baseline; column-gap: 32px; }
+    .r-head, .r-desc { grid-column: 1; }
+    .r-meta { grid-column: 2; grid-row: 1 / span 2; justify-content: flex-end; text-align: right; }
   }
   @media (min-width: 900px) {
     .project { grid-template-columns: 1.05fr 0.95fr; align-items: start; }
@@ -427,6 +463,7 @@
     <a class="brand mono" href="#top">Mohammed Rehan</a>
     <nav class="mono" aria-label="Sections">
       <a class="nav-mid" href="#work">Work</a>
+      <a class="nav-mid" href="#repos">Repos</a>
       <a class="nav-mid" href="#about">About</a>
       <a class="nav-mid" href="#expertise">Expertise</a>
       <a href="#contact">Contact</a>
@@ -602,9 +639,89 @@
     </div>
   </section>
 
-  <section id="expertise" aria-labelledby="expertise-title">
+  <section id="repos" aria-labelledby="repos-title">
     <div class="sec-head mono reveal">
       <span class="idx">03</span>
+      <span id="repos-title">Repositories</span>
+      <span class="rule" aria-hidden="true"></span>
+    </div>
+
+    <h2 class="sec-title display mask"><span>Repositories</span></h2>
+
+    <p class="repos-note mono reveal">Thirteen public repositories, the projects above first and everything else on the account after them. Private repositories are not listed.</p>
+
+    <ul class="rlist">
+      <li class="reveal">
+        <span class="r-head"><a class="r-name" href="https://github.com/dj-mohammed-rehan/paperrank">paperrank</a></span>
+        <span class="r-desc">Ranks the topics your past question papers actually asked. Upload PDFs or photos, get a deterministic, evidence-backed topic ranking and a study plan.</span>
+        <span class="r-meta"><span>JavaScript</span></span>
+      </li>
+      <li class="reveal">
+        <span class="r-head"><a class="r-name" href="https://github.com/dj-mohammed-rehan/cybershield-java">cybershield-java</a></span>
+        <span class="r-desc">CyberShield: Spring Boot web application that scans links, messages and QR codes for fraud indicators, with awareness content, quizzes, fraud reports and an admin console. College project.</span>
+        <span class="r-meta"><span>Java</span></span>
+      </li>
+      <li class="reveal">
+        <span class="r-head"><a class="r-name" href="https://github.com/dj-mohammed-rehan/every-learner-tutor">every-learner-tutor</a></span>
+        <span class="r-desc">AI tutor for every learner: diagnose, teach, prove learning. English, Hindi, Kannada, Tamil, Telugu. Homingo Hackathon Edition 01.</span>
+        <span class="r-meta"><span>JavaScript</span></span>
+      </li>
+      <li class="reveal">
+        <span class="r-head"><a class="r-name" href="https://github.com/dj-mohammed-rehan/cybershield">cybershield</a></span>
+        <span class="r-desc">Cyber safety and digital fraud awareness.</span>
+        <span class="r-meta"><span>HTML</span></span>
+      </li>
+      <li class="reveal">
+        <span class="r-head"><a class="r-name" href="https://github.com/dj-mohammed-rehan/food-ordering-system-java">food-ordering-system-java</a></span>
+        <span class="r-desc">Java port of the Food Ordering and Delivery Assignment System (DSA mini project): console app and web server, BST menu, min-heap order queue, hash table tracking, doubly linked list history, graph with Dijkstra.</span>
+        
+      </li>
+      <li class="reveal">
+        <span class="r-head"><a class="r-name" href="https://github.com/dj-mohammed-rehan/medvault">medvault</a></span>
+        <span class="r-desc">Prototype for digital health records with QR-linked patient views.</span>
+        <span class="r-meta"><span>TypeScript</span></span>
+      </li>
+      <li class="reveal">
+        <span class="r-head"><a class="r-name" href="https://github.com/dj-mohammed-rehan/agrocare">agrocare</a></span>
+        <span class="r-desc">AI-powered crop diagnosis and treatment recommendations from a photo.</span>
+        <span class="r-meta"><span>TypeScript</span><a href="https://dj-mohammed-rehan.github.io/agrocare/">Live site</a></span>
+      </li>
+      <li class="reveal">
+        <span class="r-head"><a class="r-name" href="https://github.com/dj-mohammed-rehan/AstroCare">AstroCare</a></span>
+        <span class="r-desc">Human Health. Beyond Earth.</span>
+        <span class="r-meta"><span>TypeScript</span><a href="https://comforting-horse-5b155e.netlify.app/">Live site</a></span>
+      </li>
+      <li class="reveal">
+        <span class="r-head"><a class="r-name" href="https://github.com/dj-mohammed-rehan/food-ordering-system">food-ordering-system</a><span class="r-tag">Fork</span></span>
+        <span class="r-desc">Fork of the original C version a teammate wrote for our Semester III group project. The Java port is the one featured above.</span>
+        <span class="r-meta"><span>HTML</span></span>
+      </li>
+      <li class="reveal">
+        <span class="r-head"><a class="r-name" href="https://github.com/dj-mohammed-rehan/sample-project">sample-project</a><span class="r-tag">Scratch</span></span>
+        <span class="r-desc">A single README, kept as a scratch repository.</span>
+        
+      </li>
+      <li class="reveal">
+        <span class="r-head"><a class="r-name" href="https://github.com/dj-mohammed-rehan/aistudio">aistudio</a><span class="r-tag">Empty</span></span>
+        <span class="r-desc">Empty repository, kept as a placeholder.</span>
+        
+      </li>
+      <li class="reveal">
+        <span class="r-head"><a class="r-name" href="https://github.com/dj-mohammed-rehan/dj-mohammed-rehan">dj-mohammed-rehan</a><span class="r-tag">Profile README</span></span>
+        <span class="r-desc">The README that renders on my GitHub profile.</span>
+        
+      </li>
+      <li class="reveal">
+        <span class="r-head"><a class="r-name" href="https://github.com/dj-mohammed-rehan/dj-mohammed-rehan.github.io">dj-mohammed-rehan.github.io</a><span class="r-tag">This site</span></span>
+        <span class="r-desc">The HTML, CSS and images behind this page.</span>
+        
+      </li>
+    </ul>
+  </section>
+
+  <section id="expertise" aria-labelledby="expertise-title">
+    <div class="sec-head mono reveal">
+      <span class="idx">04</span>
       <span id="expertise-title">Expertise</span>
       <span class="rule" aria-hidden="true"></span>
     </div>
@@ -642,7 +759,7 @@
 
   <section id="contact" aria-labelledby="contact-title">
     <div class="sec-head mono reveal">
-      <span class="idx">04</span>
+      <span class="idx">05</span>
       <span id="contact-title">Contact</span>
       <span class="rule" aria-hidden="true"></span>
     </div>
